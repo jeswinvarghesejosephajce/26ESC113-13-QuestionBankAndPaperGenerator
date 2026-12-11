@@ -1,3 +1,4 @@
+
 #include <stdio.h>
 #include <string.h>
 
@@ -25,11 +26,36 @@ void addQuestion()
 
     q[count].sno = count + 1;
 
-    printf("\nEnter Module Number: ");
-    scanf("%d", &q[count].module);
+    // Module validation
+    do
+    {
+        printf("\nEnter Module Number (1-5): ");
+        scanf("%d", &q[count].module);
 
-    printf("Enter Marks: ");
-    scanf("%d", &q[count].marks);
+        if (q[count].module < 1 || q[count].module > 5)
+        {
+            printf("Invalid Module! Enter between 1 and 5.\n");
+        }
+
+    } while (q[count].module < 1 || q[count].module > 5);
+
+    // Marks validation
+    do
+    {
+        printf("Enter Marks (2, 5 or 10): ");
+        scanf("%d", &q[count].marks);
+
+        if (q[count].marks != 2 &&
+            q[count].marks != 5 &&
+            q[count].marks != 10)
+        {
+            printf("Invalid Marks! Enter only 2, 5 or 10.\n");
+        }
+
+    } while (q[count].marks != 2 &&
+             q[count].marks != 5 &&
+             q[count].marks != 10);
+
     getchar();
 
     printf("Enter Question Text: ");
@@ -61,6 +87,50 @@ void viewQuestions()
         printf("\nModule: %d", q[i].module);
         printf("\nMarks: %d", q[i].marks);
         printf("\nQuestion: %s\n", q[i].text);
+    }
+}
+
+// View Questions by Module
+void filterByModule()
+{
+    int module, i, found = 0;
+
+    if (count == 0)
+    {
+        printf("\nNo Questions Available!\n");
+        return;
+    }
+
+    do
+    {
+        printf("\nEnter Module Number to View (1-5): ");
+        scanf("%d", &module);
+
+        if (module < 1 || module > 5)
+        {
+            printf("Invalid Module! Enter between 1 and 5.\n");
+        }
+
+    } while (module < 1 || module > 5);
+
+    printf("\n===== QUESTIONS IN MODULE %d =====\n", module);
+
+    for (i = 0; i < count; i++)
+    {
+        if (q[i].module == module)
+        {
+            printf("\nS.No: %d", q[i].sno);
+            printf("\nModule: %d", q[i].module);
+            printf("\nMarks: %d", q[i].marks);
+            printf("\nQuestion: %s\n", q[i].text);
+
+            found = 1;
+        }
+    }
+
+    if (found == 0)
+    {
+        printf("\nNo Questions Found in Module %d!\n", module);
     }
 }
 
@@ -103,8 +173,9 @@ int main()
         printf("\n===== QUESTION BANK =====\n");
         printf("1. Add Question\n");
         printf("2. View All Questions\n");
-        printf("3. Search Question by S.No.\n");
-        printf("4. Exit\n");
+        printf("3. View Questions by Module\n");
+        printf("4. Search Question by S.No.\n");
+        printf("5. Exit\n");
 
         printf("\nEnter Your Choice: ");
         scanf("%d", &choice);
@@ -120,10 +191,14 @@ int main()
                 break;
 
             case 3:
-                searchQuestion();
+                filterByModule();
                 break;
 
             case 4:
+                searchQuestion();
+                break;
+
+            case 5:
                 printf("\nProgram Exited Successfully!\n");
                 break;
 
@@ -131,7 +206,7 @@ int main()
                 printf("\nInvalid Choice!\n");
         }
 
-    } while (choice != 4);
+    } while (choice != 5);
 
     return 0;
 }
